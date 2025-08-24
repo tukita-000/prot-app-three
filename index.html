@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ギフト体験デモ</title>
+  <style>
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #444;
+    }
+    .gift-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    button {
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .btn-thanks { background: #ffb347; color: #fff; }
+    .btn-support { background: #4facfe; color: #fff; }
+    .btn-cheer  { background: #43e97b; color: #fff; }
+
+    .feed {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .gift-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+    .gift-item strong {
+      color: #222;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 ギフト制度 かんたん体験ページ</h1>
+
+  <div class="gift-buttons">
+    <button class="btn-thanks" onclick="sendGift('ありがとう！')">ありがとうを贈る</button>
+    <button class="btn-support" onclick="sendGift('支援します！')">支援を贈る</button>
+    <button class="btn-cheer" onclick="sendGift('応援してます！')">応援を贈る</button>
+  </div>
+
+  <div class="feed" id="giftFeed">
+    <p style="text-align:center; color:#666;">まだギフトはありません</p>
+  </div>
+
+  <script>
+    const feed = document.getElementById("giftFeed");
+
+    function sendGift(message) {
+      const item = document.createElement("div");
+      item.className = "gift-item";
+      const time = new Date().toLocaleTimeString();
+      item.innerHTML = `<strong>${message}</strong><br><small>${time}</small>`;
+      
+      if (feed.querySelector("p")) {
+        feed.innerHTML = "";
+      }
+      feed.prepend(item); // 最新が上に来る
+    }
+  </script>
+</body>
+</html>
